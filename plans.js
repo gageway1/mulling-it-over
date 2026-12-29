@@ -1,7 +1,7 @@
 'use strict';
 
 // A public identifier, not a secret. Sign-in is off while this is empty.
-const GOOGLE_CLIENT_ID = '753757802383-c0k1s21rre3l64iaukfnp3jo0qgbd334.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = '783033615854-839rhd463fje9hj51d0ihhfd4iikj7p7.apps.googleusercontent.com';
 const STATE_KEY = 'mull-sso';
 
 function setPlan(name) {
