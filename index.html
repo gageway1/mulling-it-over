@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Mull: is your app idea good?</title>
+<meta name="description" content="Tell Mull your app idea. It will think it over and give you an honest answer.">
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1b1a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mull">
+<meta property="og:title" content="Is your app idea good?">
+<meta property="og:description" content="Tell Mull your app idea. It will think it over and give you an honest answer.">
+<meta property="og:url" content="https://gageway1.github.io/mulling-it-over/">
+<meta property="og:image" content="https://gageway1.github.io/mulling-it-over/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mull. Is your app idea good?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gageway1.github.io/mulling-it-over/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script src="plans.js" defer></script>
+</head>
+<body>
+<div class="app empty" id="app">
+  <header>
+    <span class="brand"><img src="icon.svg" alt="" width="26" height="26">Mull
+      <button type="button" id="plan" aria-haspopup="dialog" aria-label="Plan: Free. Change plan">Free</button>
+    </span>
+    <button type="button" id="new">New chat</button>
+  </header>
+  <main id="scroll" aria-label="Conversation">
+    <h1 id="greeting">What’s the big idea?</h1>
+    <div id="log" role="log"></div>
+  </main>
+  <form id="form">
+    <div class="box">
+      <textarea id="input" rows="1" aria-label="Message Mull" placeholder="Is my app idea good?" enterkeyhint="send" autocomplete="off"></textarea>
+      <button type="submit" id="send" aria-label="Send" disabled>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <noscript>Mull needs JavaScript to think. The answer is still no.</noscript>
+  </form>
+  <div class="spacer"></div>
+  <div class="sr" id="status" role="status"></div>
+</div>
+
+<dialog id="plans" aria-labelledby="plans-title">
+  <div class="sheet wide">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <h2 id="plans-title">Pick your plan</h2>
+    <div class="cards">
+      <section>
+        <h3>Free</h3>
+        <p class="price">$0</p>
+        <p>No.</p>
+        <button type="button" class="secondary" data-plan="Free">Use Free</button>
+      </section>
+      <section>
+        <h3>Pro</h3>
+        <p class="price">$20 <small>a month</small></p>
+        <p><em>Thinks harder.</em> No.</p>
+        <button type="button" class="primary" data-open="checkout">Get Pro</button>
+      </section>
+      <section>
+        <h3>Enterprise</h3>
+        <p class="price">Custom</p>
+        <p>SSO sign-in. No.</p>
+        <button type="button" class="secondary" data-open="sso">Sign in with SSO</button>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<!-- The card "fields" are buttons on purpose: nobody can type a real card number here. -->
+<dialog id="checkout" aria-labelledby="checkout-title">
+  <div class="sheet">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <h2 id="checkout-title">Subscribe to Mull Pro</h2>
+    <dl>
+      <div><dt>Mull Pro, monthly</dt><dd>$20.00</dd></div>
+      <div><dt>Tax</dt><dd>$0.00</dd></div>
+      <div class="total"><dt>Due today</dt><dd>$20.00</dd></div>
+    </dl>
+    <div class="card">
+      <button type="button" data-open="really"><span>Card number</span>1234 1234 1234 1234</button>
+      <button type="button" data-open="really"><span>Expiry</span>MM / YY</button>
+      <button type="button" data-open="really"><span>Security code</span>CVC</button>
+    </div>
+    <button type="button" class="primary" data-open="really">Subscribe</button>
+  </div>
+</dialog>
+
+<dialog id="really" aria-labelledby="really-title">
+  <div class="sheet">
+    <h2 id="really-title">You’re seriously going to pay for this?</h2>
+    <p>There’s nothing to buy. You haven’t been charged.</p>
+    <button type="button" class="primary" data-plan="Pro">Have Pro for free</button>
+    <button type="button" class="secondary" data-close>Never mind</button>
+  </div>
+</dialog>
+
+<dialog id="sso" aria-labelledby="sso-title">
+  <div class="sheet">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <h2 id="sso-title">Sign in to Mull Enterprise</h2>
+    <button type="button" class="secondary" id="google">Continue with Google</button>
+    <p id="sso-note">Mull doesn’t ask for your name or email, and throws the sign-in away.</p>
+  </div>
+</dialog>
+</body>
+</html>
