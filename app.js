@@ -54,7 +54,9 @@ function ask() {
   add('user', text);
   saveMessage(text); // chats.js
   input.value = '';
-  if (document.activeElement === send) input.focus();
+  // On touch screens, leaving the box closes the on-screen keyboard. Elsewhere, stay ready to type.
+  if (matchMedia('(pointer: coarse)').matches) input.blur();
+  else input.focus();
   refresh();
 
   // Screen readers hear one status line, not every change.
@@ -90,7 +92,7 @@ input.addEventListener('input', refresh);
 input.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(); }
 });
-// Tapping Send should not close the on-screen keyboard.
+// Keep focus in the box until ask() decides, so the page doesn't shift under the tap.
 send.addEventListener('pointerdown', (e) => e.preventDefault());
 
 function reset() {
