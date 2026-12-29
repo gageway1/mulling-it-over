@@ -52,6 +52,7 @@ function ask() {
   thinking = true;
   app.classList.remove('empty');
   add('user', text);
+  saveMessage(text); // chats.js
   input.value = '';
   if (document.activeElement === send) input.focus();
   refresh();
@@ -92,7 +93,7 @@ input.addEventListener('keydown', (e) => {
 // Tapping Send should not close the on-screen keyboard.
 send.addEventListener('pointerdown', (e) => e.preventDefault());
 
-$('new').addEventListener('click', () => {
+function reset() {
   clearTimeout(answerTimer);
   clearTimeout(lineTimer);
   thinking = false;
@@ -101,6 +102,11 @@ $('new').addEventListener('click', () => {
   input.value = '';
   app.classList.add('empty');
   refresh();
+}
+
+$('new').addEventListener('click', () => {
+  reset();
+  currentChat = null;
   input.focus();
 });
 
